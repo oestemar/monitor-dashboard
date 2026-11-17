@@ -1,20 +1,19 @@
-package com.portfolio.monitordashboard.repository;
+package com.portfolio.MonitorSite.repository;
 
-import com.portfolio.monitordashboard.entity.MonitorDashboard;
+import com.portfolio.MonitorSite.entity.MonitorSite;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
 import java.time.LocalDate;
-import java.time.LocalTime;
 import java.util.Optional;
 import java.util.List;
 
-public interface MonitorDashboardRepository
-        extends JpaRepository<MonitorDashboard, Long>{
+public interface MonitorSiteRepository
+        extends JpaRepository<MonitorSite, Long>{
 
-    Optional<MonitorDashboard> findByWorkDate(LocalDate workDate);
-    Optional<MonitorDashboard> findTopByOrderByIdDesc();
-    List<MonitorDashboard> findByWorkDateBetweenOrderByWorkDateDesc(
+    Optional<> findByWorkDate(LocalDate workDate);
+    Optional<MonitorSite> findTopByOrderByIdDesc();
+    List<MonitorSite> findByWorkDateBetweenOrderByWorkDateDesc(
             LocalDate startDate,
             LocalDate endDate
     );

@@ -8,7 +8,7 @@ import jakarta.persistence.Id;
 import java.time.LocalDateTime;
 
 @Entity
-public class MonitorDashboard {
+public class MonitorSite {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
@@ -18,7 +18,7 @@ public class MonitorDashboard {
     private Boolean active;
     private LocalDateTime createdAt;
 
-    public MonitorDashboard(){
+    public MonitorSite(){
 
     }
 

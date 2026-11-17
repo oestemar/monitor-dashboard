@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="header"
+        class="bg-green-600 w-full text-white fixed top-0">
+
+    <div class="max-w-md mx-auto px-4 pt-12 text-center">
+
+        <h1 class="text-3xl pb-8 font-bold">
+            Smart Time Card
+        </h1>
+
+        <nav>
+            <div class="flex justify-center gap-6 pb-2">
+                <a th:href="@{/}">
+                    TOP
+                </a>
+                <a th:href="@{/display}">
+                    URL一覧
+                </a>
+            </div>
+        </nav>
+    </div>
+</header>
+</body>
+</html>

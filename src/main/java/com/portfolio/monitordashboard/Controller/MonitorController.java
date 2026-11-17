@@ -1,10 +1,10 @@
-package com.portfolio.monitordashboard.Controller;
+package com.portfolio.MonitorDashboard.Controller;
 
-import com.portfolio.monitordashboard.entity.MonitorResult;
-import com.portfolio.monitordashboard.repository.MonitorDashboardRepository;
-import com.portfolio.monitordashboard.repository.MonitorResultRepository;
-import com.portfolio.monitordashboard.entity.MonitorDashboard;
-import com.portfolio.monitordashboard.entity.MonitorResult;
+import com.portfolio.MonitorDashboard.entity.MonitorResult;
+import com.portfolio.MonitorDashboard.repository.MonitorSiteRepository;
+import com.portfolio.MonitorDashboard.repository.MonitorResultRepository;
+import com.portfolio.MonitorDashboard.entity.MonitorSite;
+import com.portfolio.MonitorDashboard.entity.MonitorResult;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cglib.core.Local;
 import org.springframework.stereotype.Controller;
@@ -25,14 +25,14 @@ import java.util.HashMap;
 
 @Controller
 public class MonitorController {
-    private final MonitorDashboardRepository monitorDashboardRepository;
+    private final MonitorSiteRepository monitorSiteRepository;
     private final MonitorResultRepository monitorResultRepository;
 
     public MonitorController(
-            MonitorDashboardRepository monitorDashboardRepository,
+            MonitorSiteRepository monitorSiteRepository,
             MonitorResultRepository monitorResultRepository
     ){
-        this.monitorDashboardRepository = monitorDashboardRepository;
+        this.monitorSiteRepository = monitorSitetRepository;
         this.monitorResultRepository = monitorResultRepository;
     }
 
@@ -44,7 +44,7 @@ public class MonitorController {
 
         records =
                 MonitorResultRepository.findAll(
-                        Sort.by("id").descending()
+                        Sort.by("checkTime").descending()
                 );
 
         model.addAttribute(
@@ -59,10 +59,10 @@ public class MonitorController {
     public String urlList(
             Model model
     ){
-        List<MonitorDashboard> records;
+        List<MonitorSite> records;
 
         records =
-                MonitorDashboardRepository.findAll(
+                MonitorSiteRepository.findAll(
                         Sort.by("id").ascending()
                 );
 
@@ -90,7 +90,7 @@ public class MonitorController {
             @RequestParam Boolean active,
             @RequestParam LocalDateTime createdAt
     ){
-         MonitorDashboard register = new MonitorDashboard());
+        MonitorSite register = new MonitorSite();
 
         register.setSiteName(
                 siteName
@@ -113,11 +113,11 @@ public class MonitorController {
         );
 
         redirectAttributes.addFlashAttribute(
-                "message\",\n" +
-                        "                \"URLを保存しました"
+                "message",
+                "URLを保存しました"
         );
 
-        monitorDashboardRepository.save(register);
+        monitorSitRepository.save(register);
 
         return "redirect:/register";
     }
@@ -126,19 +126,21 @@ public class MonitorController {
     public String edit(
             @RequestParam Long id,
             Model model
-    ){
-        Optional<MonitorDashboard> optionalRecord =
-                MonitorDashboardRepository.findById(id)
-                        .orElse(new MonitorDashboard());
+    ) {
+        Optional<MonitorSite> optionalRecord =
+                MonitorSiteRepository.findById(id)
+                        .orElse(new MonitorSite());
 
-        record = optionalRecord.get();
+        if (optionalRecord.isPresent()) {
+            MonitorSite record = optionalRecord.get();
 
-        model.addAttribute(
-                "record",
-                record
-        );
+            model.addAttribute(
+                    "record",
+                    record
+            );
+        }
+        return "redirect:/edit";
 
-        return "edit";
     }
 
     @PostMapping("/edit")
@@ -153,11 +155,11 @@ public class MonitorController {
             @RequestParam LocalDateTime createdAt,
             Model model
     ){
-        Optional<MonitorDashboard> optionalRecord =
-                MonitorDashboardRepository.findById(id);
+        Optional<MonitorSite> optionalRecord =
+                MonitorSiteRepository.findById(id);
 
         if(optionalRecord.isPresent()) {
-            MonitorDashboard record = optionalRecord.get();
+            MonitorSite record = optionalRecord.get();
 
             record.setSiteName(siteName);
             record.setUrl(url);
@@ -165,7 +167,7 @@ public class MonitorController {
             record.setActive(active);
             record.setCreatedAt(createdAt);
 
-            MonitorDashboardRepository.save(record);
+            MonitorSiteRepository.save(record);
             redirectAttributes.addFlashAttribute(
                     "message",
                     "修正しました"
@@ -178,8 +180,8 @@ public class MonitorController {
     public String delete(
             @PathVariable Long id){
 
-        MonitorDashboardRepository.deleteById(id);
+        MonitorSiteRepository.deleteById(id);
 
-        return "redirect:/display";
+        return "redirect:/urllist";
     }
 }
