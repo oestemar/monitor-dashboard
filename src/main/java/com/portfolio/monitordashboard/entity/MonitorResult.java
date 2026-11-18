@@ -1,9 +1,7 @@
 package com.portfolio.monitordashboard.entity;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import com.portfolio.monitordashboard.enums.MonitorStatus;
+import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 
@@ -14,9 +12,11 @@ public class MonitorResult {
     private Integer id;
     private LocalDateTime checkTime;
     private String siteName;
+    @Column(length = 500)
     private String url;
-    private String status;
-    private Boolean statusCode;
+    @Enumerated(EnumType.STRING)
+    private MonitorStatus status;
+    private Integer statusCode;
     private Boolean keywordFound;
 
     public MonitorResult(){
@@ -55,19 +55,19 @@ public class MonitorResult {
         this.url = url;
     }
 
-    public String getStatus() {
+    public MonitorStatus getStatus() {
         return status;
     }
 
-    public void setStatus(String status){
+    public void setStatus(MonitorStatus status){
         this.status = status;
     }
 
-    public Boolean getStatusCode(){
+    public Integer getStatusCode(){
         return statusCode;
     }
 
-    public void setStatusCode(Boolean statusCode){
+    public void setStatusCode(Integer statusCode){
         this.statusCode = statusCode;
     }
 

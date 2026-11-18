@@ -1,12 +1,8 @@
-package com.portfolio.MonitorDashboard.Controller;
 
-import com.portfolio.MonitorDashboard.entity.MonitorResult;
-import com.portfolio.MonitorDashboard.repository.MonitorSiteRepository;
-import com.portfolio.MonitorDashboard.repository.MonitorResultRepository;
-import com.portfolio.MonitorDashboard.entity.MonitorSite;
-import com.portfolio.MonitorDashboard.entity.MonitorResult;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.cglib.core.Local;
+package com.portfolio.monitordashboard.controller;
+
+import com.portfolio.monitordashboard.repository.MonitorSiteRepository;
+import com.portfolio.monitordashboard.entity.MonitorSite;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,44 +11,20 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.data.domain.Sort;
 import org.springframework.web.bind.annotation.PathVariable;
-import java.sql.Time;
+
 import java.time.*;
 import java.util.Optional;
 import java.util.List;
-import java.util.Map;
-import java.util.HashMap;
 
 
 @Controller
-public class MonitorController {
+public class MonitorSiteController {
     private final MonitorSiteRepository monitorSiteRepository;
-    private final MonitorResultRepository monitorResultRepository;
 
-    public MonitorController(
-            MonitorSiteRepository monitorSiteRepository,
-            MonitorResultRepository monitorResultRepository
+    public MonitorSiteController(
+            MonitorSiteRepository monitorSiteRepository
     ){
-        this.monitorSiteRepository = monitorSitetRepository;
-        this.monitorResultRepository = monitorResultRepository;
-    }
-
-    @GetMapping("/")
-    public String index(
-            Model model
-    ){
-        List<MonitorResult> records;
-
-        records =
-                MonitorResultRepository.findAll(
-                        Sort.by("checkTime").descending()
-                );
-
-        model.addAttribute(
-                "records",
-                records
-        );
-
-        return "index";
+        this.monitorSiteRepository = monitorSiteRepository;
     }
 
     @GetMapping("/urllist")
@@ -62,7 +34,7 @@ public class MonitorController {
         List<MonitorSite> records;
 
         records =
-                MonitorSiteRepository.findAll(
+                monitorSiteRepository.findAll(
                         Sort.by("id").ascending()
                 );
 
@@ -71,24 +43,22 @@ public class MonitorController {
                 records
         );
 
-        return "/urllist";
+        return "urllist";
     }
 
     @GetMapping("/register")
-    public String Register(){
-        return "/register";
+    public String register(){
+        return "register";
     }
 
     @PostMapping("/register")
-    public String Register(
+    public String register(
             RedirectAttributes redirectAttributes,
 
-            @RequestParam Integer id,
             @RequestParam String siteName,
             @RequestParam String url,
             @RequestParam String keyword,
-            @RequestParam Boolean active,
-            @RequestParam LocalDateTime createdAt
+            @RequestParam Boolean active
     ){
         MonitorSite register = new MonitorSite();
 
@@ -108,28 +78,23 @@ public class MonitorController {
                 active
         );
 
-        register.setCreatedAt(
-                createdAt
-        );
-
         redirectAttributes.addFlashAttribute(
                 "message",
                 "URLを保存しました"
         );
 
-        monitorSitRepository.save(register);
+        monitorSiteRepository.save(register);
 
         return "redirect:/register";
     }
 
     @GetMapping("/edit")
     public String edit(
-            @RequestParam Long id,
+            @RequestParam Integer id,
             Model model
     ) {
         Optional<MonitorSite> optionalRecord =
-                MonitorSiteRepository.findById(id)
-                        .orElse(new MonitorSite());
+                monitorSiteRepository.findById(id);
 
         if (optionalRecord.isPresent()) {
             MonitorSite record = optionalRecord.get();
@@ -139,7 +104,7 @@ public class MonitorController {
                     record
             );
         }
-        return "redirect:/edit";
+        return "edit";
 
     }
 
@@ -156,7 +121,7 @@ public class MonitorController {
             Model model
     ){
         Optional<MonitorSite> optionalRecord =
-                MonitorSiteRepository.findById(id);
+                monitorSiteRepository.findById(id);
 
         if(optionalRecord.isPresent()) {
             MonitorSite record = optionalRecord.get();
@@ -165,23 +130,24 @@ public class MonitorController {
             record.setUrl(url);
             record.setKeyword(keyword);
             record.setActive(active);
-            record.setCreatedAt(createdAt);
 
-            MonitorSiteRepository.save(record);
+            monitorSiteRepository.save(record);
             redirectAttributes.addFlashAttribute(
                     "message",
                     "修正しました"
             );
         }
-        return "redirect:/display";
+        return "redirect:/urllist";
     }
 
     @PostMapping("/delete/{id}")
     public String delete(
-            @PathVariable Long id){
+            @PathVariable Integer id){
 
-        MonitorSiteRepository.deleteById(id);
+        monitorSiteRepository.deleteById(id);
 
         return "redirect:/urllist";
     }
 }
+
+

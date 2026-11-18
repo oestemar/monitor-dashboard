@@ -4,6 +4,7 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
 
@@ -16,6 +17,7 @@ public class MonitorSite {
     private String url;
     private String keyword;
     private Boolean active;
+    @CreationTimestamp
     private LocalDateTime createdAt;
 
     public MonitorSite(){

@@ -22,25 +22,23 @@
         <h2>編集</h2>
         <label>サイト名</label>
         <input
-                type="time"
+                type="text"
                 name="siteName"
                 th:value="${record.siteName}"
                 class="border rounded px-3 py-2">
         <br>
         <label>URL</label>
         <input
-                type="time"
-                name="endTime"
+                type="text"
+                name="url"
                 th:value="${record.url}"
                 class="border rounded px-3 py-2">
         <br><br>
         <label>キーワード</label>
         <input
-                type="number"
+                type="text"
                 name="keyword"
                 th:value="${record.keyword}"
-                min="0"
-                step="1"
                 class="border rounded px-3 py-2">
         <br><br>
         <label>稼働状況</label>
