@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="base :: head('Portfolio Monitor')">
+</head>
+
+<body class="bg-gray-100">
+
+<header th:replace="header :: header">
+</header>
+<main class="max-w-md mx-auto mt-20 pt-20">
+    <h2 class="text-2xl font-bold mb-4 text-center"
+        th:text="${record.siteName} + 'の修正'">
+    </h2>
+    <form th:action="@{/register}"
+          method="post"
+          class="flex flex-col gap-2">
+        <h2>登録</h2>
+        <label>サイト名</label>
+        <input
+                type="text"
+                name="siteName"
+                placeholder="どのサイトか分かる名前を入力"
+                class="border rounded px-3 py-2">
+        <br>
+        <label>URL</label>
+        <input
+                type="text"
+                name="url"
+                placeholder="URLを入力"
+                class="border rounded px-3 py-2">
+        <br><br>
+        <label>キーワード</label>
+        <input
+                type="text"
+                name="keyword"
+                placeholder="サイト内の重要な単語など"
+                class="border rounded px-3 py-2">
+        <br><br>
+        <label>稼働状況</label>
+        <select
+                name="active"
+                class="border rounded px-3 py-2">
+            <option value="active"
+                    th:selected="${record.active == 'True'}">稼働中</option>
+            <option value="non-active"
+                    th:selected="${record.active == 'False'}">休止中</option>
+        </select>
+        <button
+                type="submit"
+                class="bg-green-600 text-white px-4 py-2 rounded">
+            登録
+        </button>
+    </form>
+</main>
+</body>
+</html>

@@ -1,4 +1,13 @@
 <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+</body>
+</html><!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 
 <head th:replace="base :: head('Portfolio Monitor')">
@@ -16,6 +25,27 @@
     </h2>
 
     <div class="overflow-x-auto">
+        <div class="grid grid-cols-4 gap-4 mb-5">
+
+            <div class="bg-gray-500 text-white rounded-lg shadow p-4">
+                <h3 class="text-lg font-bold">URL総数</h3>
+                <span th:text="${ num }"></span>
+            </div>
+            <div class="bg-green-500 text-white rounded-lg shadow p-4">
+                <h3 class="text-lg font-bold">OK</h3>
+                <span th:text="${ okCount }"></span>
+            </div>
+            <div class="bg-red-500 text-white rounded-lg shadow p-4">
+                <h3 class="text-lg font-bold">NG</h3>
+                <span th:text="${ ngCount }"></span>
+            </div>
+            <div class="bg-yellow-500 text-white rounded-lg shadow p-4">
+                <h3 class="text-lg font-bold">TIMEOUT</h3>
+                <span th:text="${ timeoutCount }"></span>
+            </div>
+
+        </div>
+
         <table class="min-w-full my-4 border">
             <thead class="bg-gray-200">
             <tr>

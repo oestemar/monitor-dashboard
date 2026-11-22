@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="base :: head('Portfolio Monitor')">
+</head>
+
+<body class="bg-gray-100">
+
+<header th:replace="header :: header">
+</header>
+
+<main class="max-w-md mx-auto mt-20 pt-20 text-center">
+
+    <h2 class="text-2xl font-bold mb-4">
+        死活監視-一覧-
+    </h2>
+
+    <div class="overflow-x-auto">
+        <table class="min-w-full my-4 border">
+            <thead class="bg-gray-200">
+            <tr>
+                <th class="border p-2">Id</th>
+                <th class="border p-2">監視日時</th>
+                <th class="border p-2">サイト名</th>
+                <th class="border p-2">URL</th>
+                <th class="border p-2">ステータス</th>
+                <th class="border p-2">ステータスコード</th>
+                <th class="border p-2">キーワード検出</th>
+            </tr>
+
+            </thead>
+
+            <tbody>
+            <tr th:each="record : ${records}">
+                <td class="border p-2" th:text="${record.id}"></td>
+                <td class="border p-2" th:text="${#temporals.format(record.checkTime, 'yyyy/MM/dd HH:mm')}"></td>
+                <td class="border p-2" th:text="${record.siteName}"></td>
+                <td class="border p-2" th:text="${record.url}"></td>
+                <td class="border p-2" th:text="${record.status}"></td>
+                <td class="border p-2" th:text="${record.statusCode}"></td>
+                <td class="border p-2" th:text="${record.keywordFound}"></td>
+            </tr>
+            <tr th:if="${records == null or #lists.isEmpty(records)}">
+                <td colspan="7" class="border p-2 text-center">
+                    該当するデータはありません
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+</body>
+</html>

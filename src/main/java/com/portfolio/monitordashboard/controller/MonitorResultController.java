@@ -1,7 +1,13 @@
 package com.portfolio.monitordashboard.controller;
 
 import com.portfolio.monitordashboard.entity.MonitorResult;
+import com.portfolio.monitordashboard.enums.MonitorStatus;
 import com.portfolio.monitordashboard.repository.MonitorResultRepository;
+import com.portfolio.monitordashboard.entity.MonitorSite;
+import com.portfolio.monitordashboard.repository.MonitorSiteRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -13,20 +19,77 @@ import java.util.List;
 @Controller
 public class MonitorResultController {
     private final MonitorResultRepository monitorResultRepository;
+    private final MonitorSiteRepository monitorSiteRepository;
 
     public MonitorResultController(
-            MonitorResultRepository monitorResultRepository
+            MonitorResultRepository monitorResultRepository,
+            MonitorSiteRepository monitorSiteRepository
     ) {
         this.monitorResultRepository = monitorResultRepository;
+        this.monitorSiteRepository = monitorSiteRepository;
     }
 
     @GetMapping("/")
     public String index(
             Model model
     ) {
-        List<MonitorResult> records;
+/*
+        long num = monitorSiteRepository.count();
+        System.out.println("nums:" + num);
+        long okCount = monitorResultRepository.countByStatus(MonitorStatus.OK);
+        long ngCount = monitorResultRepository.countByStatus(MonitorStatus.NG);
+        long timeoutCount = monitorResultRepository.countByStatus(MonitorStatus.TIMEOUT);
 
-        records =
+        Pageable pageable =
+                PageRequest.of(
+                        0,
+                        (int)num,
+                        Sort.by("checkTime").descending()
+                );
+
+        List<MonitorResult> records =
+                monitorResultRepository
+                        .findAll(pageable)
+                                .getContent();
+*/
+        List<MonitorResult> records =
+                monitorResultRepository.findAll(
+                        Sort.by("checkTime").descending()
+                );
+
+        model.addAttribute(
+                "records",
+                records
+        );
+/*
+        model.addAttribute(
+                "num",
+                num
+        );
+
+        model.addAttribute(
+                "okCount",
+                okCount
+        );
+
+        model.addAttribute(
+                "ngCount",
+                ngCount
+        );
+
+        model.addAttribute(
+                "timeoutCount",
+                timeoutCount
+        );
+*/
+        return "index";
+    }
+
+    @GetMapping("/display")
+    public String display(
+            Model model
+    ) {
+        List<MonitorResult> records =
                 monitorResultRepository.findAll(
                         Sort.by("checkTime").descending()
                 );
@@ -36,7 +99,7 @@ public class MonitorResultController {
                 records
         );
 
-        return "index";
+        return "display";
     }
 
 }
