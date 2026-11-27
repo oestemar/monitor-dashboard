@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.data.domain.Sort;
 
 import java.util.List;
+import java.util.ArrayList;
 
 
 @Controller
@@ -33,35 +34,34 @@ public class MonitorResultController {
     public String index(
             Model model
     ) {
-/*
+
         long num = monitorSiteRepository.count();
         System.out.println("nums:" + num);
         long okCount = monitorResultRepository.countByStatus(MonitorStatus.OK);
         long ngCount = monitorResultRepository.countByStatus(MonitorStatus.NG);
         long timeoutCount = monitorResultRepository.countByStatus(MonitorStatus.TIMEOUT);
 
-        Pageable pageable =
-                PageRequest.of(
-                        0,
-                        (int)num,
-                        Sort.by("checkTime").descending()
-                );
+        List<MonitorResult> records;
+        if (num == 0) {
+            records = new ArrayList<>();
+        } else {
+            Pageable pageable =
+                    PageRequest.of(
+                            0,
+                            (int) num,
+                            Sort.by("checkTime").descending()
+                    );
 
-        List<MonitorResult> records =
-                monitorResultRepository
-                        .findAll(pageable)
-                                .getContent();
-*/
-        List<MonitorResult> records =
-                monitorResultRepository.findAll(
-                        Sort.by("checkTime").descending()
-                );
+            records = monitorResultRepository
+                    .findAll(pageable)
+                    .getContent();
+        }
 
         model.addAttribute(
                 "records",
                 records
         );
-/*
+
         model.addAttribute(
                 "num",
                 num
@@ -81,7 +81,7 @@ public class MonitorResultController {
                 "timeoutCount",
                 timeoutCount
         );
-*/
+
         return "index";
     }
 

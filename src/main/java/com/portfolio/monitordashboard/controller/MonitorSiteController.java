@@ -117,7 +117,6 @@ public class MonitorSiteController {
             @RequestParam String url,
             @RequestParam String keyword,
             @RequestParam Boolean active,
-            @RequestParam LocalDateTime createdAt,
             Model model
     ){
         Optional<MonitorSite> optionalRecord =

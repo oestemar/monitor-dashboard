@@ -10,15 +10,18 @@
 </html><!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
 
-<head th:replace="base :: head('Portfolio Monitor')">
-</head>
+<head th:replace="~{base :: head('Portfolio Monitor')}">
+</head>"
 
 <body class="bg-gray-100">
 
-<header th:replace="header :: header">
+<header th:replace="~{header :: header}">
 </header>
 
-<main class="max-w-md mx-auto mt-20 pt-20 text-center">
+<main class="max-w-7xl mx-auto mt-20 px-8 pt-20">
+    <h1 class="text-red-500 text-5xl font-bold text-center">
+        Portfolio Monitor
+    </h1>
 
     <h2 class="text-2xl font-bold mb-4">
         死活監視-TOP-
