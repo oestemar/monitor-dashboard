@@ -49,7 +49,10 @@ public class MonitorResultController {
                     PageRequest.of(
                             0,
                             (int) num,
-                            Sort.by("checkTime").descending()
+                            Sort.by(
+                                    Sort.Order.desc("checkTime"),
+                                    Sort.Order.asc("id")
+                            )
                     );
 
             records = monitorResultRepository
@@ -91,7 +94,10 @@ public class MonitorResultController {
     ) {
         List<MonitorResult> records =
                 monitorResultRepository.findAll(
-                        Sort.by("checkTime").descending()
+                        Sort.by(
+                                Sort.Order.desc("checkTime"),
+                                Sort.Order.asc("id")
+                        )
                 );
 
         model.addAttribute(
