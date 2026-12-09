@@ -37,9 +37,6 @@ public class MonitorResultController {
 
         long num = monitorSiteRepository.count();
         System.out.println("nums:" + num);
-        long okCount = monitorResultRepository.countByStatus(MonitorStatus.OK);
-        long ngCount = monitorResultRepository.countByStatus(MonitorStatus.NG);
-        long timeoutCount = monitorResultRepository.countByStatus(MonitorStatus.TIMEOUT);
 
         List<MonitorResult> records;
         if (num == 0) {
@@ -59,6 +56,18 @@ public class MonitorResultController {
                     .findAll(pageable)
                     .getContent();
         }
+
+        long okCount = records.stream()
+                        .filter(r -> r.getStatus() == MonitorStatus.OK)
+                                .count();
+
+        long ngCount = records.stream()
+                        .filter(r -> r.getStatus() == MonitorStatus.NG)
+                                .count();
+
+        long timeoutCount = records.stream()
+                        .filter(r -> r.getStatus() == MonitorStatus.TIMEOUT)
+                                .count();
 
         model.addAttribute(
                 "records",

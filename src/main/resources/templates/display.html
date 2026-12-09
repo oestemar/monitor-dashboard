@@ -1,6 +1,3 @@
-<!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-
 <head th:replace="base :: head('Portfolio Monitor')">
 </head>
 
@@ -17,7 +14,7 @@
 
     <div class="overflow-x-auto">
         <table class="min-w-full my-4 border">
-            <thead class="bg-gray-200">
+            <thead class="bg-gray-200"
             <tr>
                 <th class="border p-2">Id</th>
                 <th class="border p-2">監視日時</th>
@@ -26,6 +23,10 @@
                 <th class="border p-2">ステータス</th>
                 <th class="border p-2">ステータスコード</th>
                 <th class="border p-2">キーワード検出</th>
+                <th class="border p-2">レスポンスタイム</th>
+                <th class="border p-2">実際のtitle</th>
+                <th class="border p-2">Title一致</th>
+                <th class="border p-2">エラーメッセージ</th>
             </tr>
 
             </thead>
@@ -39,6 +40,11 @@
                 <td class="border p-2" th:text="${record.status}"></td>
                 <td class="border p-2" th:text="${record.statusCode}"></td>
                 <td class="border p-2" th:text="${record.keywordFound}"></td>
+                <td class="border p-2" th:text="${record.responseTime}"></td>
+                <td class="border p-2" th:text="${record.actualTitle}"></td>
+                <td class="border p-2" th:text="${record.titleMatch}"></td>
+                <td class="border p-2" th:text="${record.errorMessage}"></td>
+
             </tr>
             <tr th:if="${records == null or #lists.isEmpty(records)}">
                 <td colspan="7" class="border p-2 text-center">

@@ -71,4 +71,5 @@ public class MonitorSite {
     public void setCreatedAt(LocalDateTime createdAt){
         this.createdAt = createdAt;
     }
+
 }

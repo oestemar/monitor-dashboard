@@ -18,6 +18,10 @@ public class MonitorResult {
     private MonitorStatus status;
     private Integer statusCode;
     private Boolean keywordFound;
+    private Integer responseTime;
+    private String actualTitle;
+    private Boolean titleMatch;
+    private String errorMessage;
 
     public MonitorResult(){
 
@@ -77,6 +81,38 @@ public class MonitorResult {
 
     public void setKeywordFound(Boolean keywordFound){
         this.keywordFound = keywordFound;
+    }
+
+    public Integer getResponseTime(){
+        return responseTime;
+    }
+
+    public void setResponseTime(Integer responseTime){
+        this.responseTime = responseTime;
+    }
+
+    public String getActualTitle(){
+        return actualTitle;
+    }
+
+    public void setActualTitle(String actualTitle){
+        this.actualTitle = actualTitle;
+    }
+
+    public Boolean getTitleMatch(){
+        return titleMatch;
+    }
+
+    public void setTitleMatch(Boolean titleMatch){
+        this.titleMatch = titleMatch;
+    }
+
+    public String getErrorMessage(){
+        return errorMessage;
+    }
+
+    public void setErrorMessage(String errorMessage){
+        this.errorMessage = errorMessage;
     }
 
 }

@@ -13,6 +13,11 @@ public interface MonitorResultRepository
         extends  JpaRepository<MonitorResult, Integer> {
     List<MonitorResult> findAllByOrderByCheckTimeDesc();
     long countByStatus(MonitorStatus status);
+    @Query("""
+            SELECT MAX(m.checkTime)
+            FROM MonitorResult m
+    """)
+    LocalDateTime findLatestCheckTime();
 }
 
 
